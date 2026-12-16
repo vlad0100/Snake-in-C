@@ -27,21 +27,21 @@ Result: (paste report here)
 ## Test checklist
 | Test | Observed result |
 |---|---|
-| Opposite keys and fast turns | |
-| Growth past capacity 4 (realloc) | |
-| Memory checker over several restarts | |
-| Several foods: body order, +1 each | |
-| All four walls and own body | |
-| Move into the vacating tail cell | |
-| Test mode: food placement and win | |
-| Pause, lose, restart: score, length, speed reset | |
-| No high-score file, new record, reopen, bad contents | |
+| Opposite keys and fast turns | Reversal ignored, no crash. OK |
+| Growth past capacity 4 (realloc) | Kept growing, no crash. OK |
+| Memory checker over several restarts | (owner) |
+| Several foods: body order, +1 each | Score +1 per food, body followed head. OK |
+| All four walls and own body | Game over each time. OK |
+| Move into the vacating tail cell | No death. OK |
+| Test mode: food placement and win | Food on empty cells, win shown. OK |
+| Pause, lose, restart: score, length, speed reset | Everything reset. OK |
+| No high-score file, new record, reopen, bad contents | Started at 0, record saved, junk file did not crash. OK |
 
 ## Known issues
-(fill in after testing)
+None found.
 
 ## Contributions
 | Name | Functions / modules | Tests performed |
 |---|---|---|
 | | snake.c, game rules | |
-| | food.c, highscore.c, input.c, draw.c | |
+| Grecu Maxim | food.c, highscore.c, input.c, draw.c | Opposite keys, several foods, walls and body, test mode, pause/restart, high-score file |
