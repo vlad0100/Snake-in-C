@@ -13,10 +13,13 @@ Test mode is a 4x4 board at slow speed with the same game logic. It does not sav
 
 ## Memory check (Linux or WSL, with raylib installed)
     gcc -g *.c -o snake -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-    valgrind --leak-check=full ./snake
+    valgrind --leak-check=full --show-leak-kinds=all ./snake
 
-Reports coming from graphics driver libraries are not from our code.
-Result: (paste report here)
+Tool: Valgrind, Ubuntu on WSL, game compiled with -g.
+
+Test: played on easy, ate food, lost, restarted several times, went back to the menu, closed the window.
+
+Result: ERROR SUMMARY: 1 error. 56 bytes definitely lost (+56 indirect), allocated by the system graphics libraries; the call stack has no function from our code. Searching the report for our files (snake.c, game.c, food.c, highscore.c, main.c, input.c, draw.c) returned nothing, so everything we allocate is freed on restart and on exit.
 
 ## Main data structures
 - Position: x, y of a grid cell.
@@ -25,9 +28,11 @@ Result: (paste report here)
 - Game: pointers to Snake and Food, state and level enums, score, timer. Passed by pointer.
 
 ## Test checklist
+| Test | Observed result |
+|---|---|
 | Opposite keys and fast turns | The snake ignores the opposite key and doesn't reverse into itself, even with two quick keys |
 | Growth past capacity (realloc) | The snake grew from 3 to 16 segments in test mode and the body stayed intact |
-| Memory checker over several restarts | Valgrind: no memory from our code is lost, see the section below |
+| Memory checker over several restarts | Valgrind: no memory from our code is lost, see the memory check section above |
 | Several foods: body order, +1 each | Length grows by 1 for every food eaten, the body stays in order |
 | All four walls and own body | Each one shows GAME OVER |
 | Move into the vacating tail cell | The game continues and the snake does not die |
@@ -37,11 +42,6 @@ Result: (paste report here)
 
 ## Known issues
 None found during testing.
-
-## Memory check
-Tool: Valgrind (--leak-check=full --show-leak-kinds=all), Ubuntu on WSL, game compiled with -g.
-Test: played on easy, ate food, lost, restarted several times, went back to the menu, closed the window.
-Result: ERROR SUMMARY: 1 error. 56 bytes definitely lost (+56 indirect), allocated by the system graphics libraries; the call stack has no function from our code. Searching the report for our files (snake.c, game.c, food.c, highscore.c, main.c, input.c, draw.c) returned nothing, so everything we allocate is freed on restart and on exit.
 
 ## Contributions
 | Name | Functions / modules | Tests performed |
